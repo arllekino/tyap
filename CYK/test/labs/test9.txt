@@ -1,0 +1,4 @@
+S=A | B | a
+A=aB | bS
+B=AB | Ba | Ad | Bb
+C=Ad | Bb | AB | Ba | a

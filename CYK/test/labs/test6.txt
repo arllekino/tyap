@@ -1,0 +1,4 @@
+P=AB | BG
+A=aA | e
+B=c | bB
+G=c | bA
