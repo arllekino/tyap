@@ -21,6 +21,8 @@ int main()
 
     CykParser parser(g);
 
+
+
     std::string word;
     std::cout << "Введите слово для проверки (или 'exit' для выхода):\n";
     while (true)
@@ -29,7 +31,6 @@ int main()
         std::getline(std::cin, word);
 
         if (word == "exit") break;
-        if (word.empty()) continue;
 
         bool result = parser.Parse(word);
         std::cout << "Результат: " << (result ? "true" : "false") << "\n\n";

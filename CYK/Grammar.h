@@ -6,6 +6,7 @@ struct Grammar
 {
     std::vector<Rule> rules;
     std::string start;
+    bool generatesEmpty = false;
 
     explicit Grammar(std::string  start) : start(std::move(start))
     {

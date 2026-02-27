@@ -1,5 +1,8 @@
 #pragma once
 #include <set>
+#include <iostream>
+#include <iomanip>
+#include <string>
 
 #include "Grammar.h"
 
@@ -12,6 +15,11 @@ public:
 
     [[nodiscard]] bool Parse(const std::string& word) const
     {
+        if (word.empty() || word == "e")
+        {
+            return m_grammar.generatesEmpty;
+        }
+
         int n = static_cast<int>(word.length());
         if (n == 0) return false;
 
@@ -56,6 +64,37 @@ public:
                 }
             }
         }
+
+        std::cout << "\n--- Таблица CYK ---\n";
+
+        for (int l = n; l >= 1; l--)
+        {
+            std::cout << "L=" << std::left << std::setw(2) << l << " | ";
+            for (int i = 0; i <= n - l; i++)
+            {
+                std::string cellValue = "{";
+                bool first = true;
+                for (const auto& nt : table[l][i])
+                {
+                    if (!first) cellValue += ",";
+                    cellValue += nt;
+                    first = false;
+                }
+                cellValue += "}";
+
+                if (cellValue == "{}") cellValue = "-";
+
+                std::cout << std::left << std::setw(15) << cellValue;
+            }
+            std::cout << "\n";
+        }
+
+        std::cout << "Слово: | ";
+        for (int i = 0; i < n; i++) {
+            std::cout << std::left << std::setw(15) << word[i];
+        }
+        std::cout << "\n-------------------\n";
+
         return table[n][0].contains(m_grammar.start);
     }
 private:
