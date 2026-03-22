@@ -1,0 +1,8 @@
+S -> P = E | while E do S
+P -> I P_1
+P_1 -> e | ( E A )
+A -> e | , E A
+E -> E + T | T
+T -> T * F | F
+F -> P | ( E )
+I -> a | b | c

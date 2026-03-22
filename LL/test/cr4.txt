@@ -1,0 +1,4 @@
+F −> function I ( I ) S end
+S −> ; I := E S | e
+E −> E * I | E + I | I
+I -> a | b

@@ -1,0 +1,5 @@
+S=aSb | cAb | aDbAcBC
+A=Bx | Ay
+C=Ax | a | b | Bx | Sy
+B=xAy | Dx
+D=AB | DA
