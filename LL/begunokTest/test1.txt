@@ -1,0 +1,15 @@
+A -> B C
+C -> or B C | ε
+B -> D E
+E -> and D E | ε
+D -> not D | true | false | (A) | F
+F -> G H I | G
+H -> < | > | <= | >= | == | <>
+G -> J K
+K -> + J K | - J K | ε
+J -> L M
+M -> N L M | ε
+N -> * | / | mod | div
+L -> - L | (G) | O | NUM
+O -> P Q
+Q -> # | . P Q | [G] Q

@@ -1,15 +1,21 @@
-Con -> Con or Con1 | Con1
-Con1 -> Con1 and Con2 | Con2
-Con2 -> ! Con2 | true | false | ( Con ) | RCon
-RCon -> Exp Rop Exp | Exp
-Rop -> < | > | <= | >= | == | < | >
-Exp -> Exp + Exp1 | Exp1 | Exp - Exp1
-Exp1 -> Exp1 MulOp Exp2 | Exp2
+Con -> Con1 Con_1
+Con_1 -> or Con1 Con_1 | eps
+Con1 -> RCon Con1_1
+Con1_1 -> and RCon Con1_1 | eps
+RCon -> Exp RConTail
+RConTail -> Rop Exp | eps
+Rop -> < | > | <= | >= | ==
+Exp -> Exp1 Exp_1
+Exp_1 -> + Exp1 Exp_1 | - Exp1 Exp_1 | eps
+Exp1 -> Exp2 Exp1_1
+Exp1_1 -> MulOp Exp2 Exp1_1 | eps
 MulOp -> * | / | %
-Exp2 -> - Exp2 | ( Exp ) | Largid | Number
-Largid -> Ident X
-X -> e | . Ident X | [ exp ] X
-Number -> Digit Number | Digit
+Exp2 -> - Exp2 | ! Exp2 | ( Con ) | Largid | Number | true | false
+Largid -> Ident Tail
+Tail -> eps | . Ident Tail | [ Exp ] Tail
+Number -> Digit NumberTail
+NumberTail -> Number | eps
 Digit -> 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
-Ident -> Char Ident | Char
+Ident -> Char IdentTail
+IdentTail -> Ident | eps
 Char -> A | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z | a | b | c | d | e | f | g | h | i | j | k | l | m | n | o | p | q | r | s | t | u | v | w | x | y | z
